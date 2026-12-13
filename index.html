@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>クラウドワークス・ココナラ・ランサーズ手取り＆逆算見積りシミュレーター｜無料</title>
+  <meta name="description" content="クラウドワークス・ココナラ・ランサーズの手数料（システム利用料）と源泉徴収税を一発計算。目標手取り額から「いくらで応募・見積りすべきか」も逆算できる無料ツール。" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 16px 64px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(21px, 4vw, 28px); margin: 0 0 8px; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 6px; }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi.main { background: #ecfdf5; border-color: #a7f3d0; }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--ink); }
+    .kpi.main .kpi-val { color: #047857; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 700; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .tools-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 22px;
+    }
+    .tools-bar h2 { margin: 0 0 8px; font-size: 16px; }
+    .tools-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tools-links a {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+    .tools-links a.hi { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">2026年最新料率対応・完全無料・登録不要</span>
+    <h1>クラウドワークス・ココナラ・ランサーズ手取り＆逆算見積りシミュレーター</h1>
+    <p class="lead">契約金額から「実際の手取り・実質時給」を3社横並びで比較。さらに「手取り◯◯円ほしい時の応募金額」も一発で逆算できます。</p>
+
+    <div class="tabs">
+      <button class="tab active" id="modeForward">契約金額 → 手取りを計算</button>
+      <button class="tab" id="modeReverse">目標手取り → 応募額を逆算</button>
+    </div>
+
+    <section class="card">
+      <div class="grid">
+        <div>
+          <label id="amountLabel" for="amount">契約金額（税込・円）</label>
+          <input type="number" id="amount" value="5000" min="100" step="100" />
+        </div>
+        <div>
+          <label for="hours">想定作業時間（時間）</label>
+          <input type="number" id="hours" value="2" min="0.1" step="0.5" />
+        </div>
+        <div>
+          <label for="platform">メイン確認プラットフォーム</label>
+          <select id="platform">
+            <option value="cw">クラウドワークス（段階手数料 22%〜）</option>
+            <option value="coconala">ココナラ（一律 22%）</option>
+            <option value="lancers">ランサーズ（一律 16.5%）</option>
+          </select>
+        </div>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="withholding" />
+        源泉徴収税（10.21%・税抜額ベース）を控除して計算する
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="kpi-grid">
+        <div class="kpi main">
+          <div class="kpi-label" id="mainKpiLabel">実際の手取り額</div>
+          <div class="kpi-val" id="mainKpiVal">¥0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">システム利用料（税込）</div>
+          <div class="kpi-val" id="feeVal">¥0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">源泉徴収税</div>
+          <div class="kpi-val" id="taxVal">¥0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">実質手取り時給</div>
+          <div class="kpi-val" id="hourlyVal">¥0</div>
+        </div>
+      </div>
+
+      <h3 style="margin:20px 0 6px;font-size:15px;">3社横並び比較</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>サービス</th>
+            <th class="num" id="colInputHeader">契約額(税込)</th>
+            <th class="num">手数料</th>
+            <th class="num">源泉徴収</th>
+            <th class="num">最終手取り</th>
+            <th class="num">実質時給</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </section>
+
+    <section class="tools-bar">
+      <h2>AI Lab 0024 の無料ブラウザツール一覧</h2>
+      <div class="tools-links">
+        <a href="https://la5734725-ship-it.github.io/work-checker-tool/" target="_blank" rel="noopener">在宅ワーク案件リスク診断</a>
+        <a href="https://la5734725-ship-it.github.io/ai-slop-checker/" target="_blank" rel="noopener">AI文章っぽさ自動診断</a>
+        <a href="https://la5734725-ship-it.github.io/x-char-checker/" target="_blank" rel="noopener">X 280重み文字数チェッカー</a>
+        <a class="hi" href="https://coconala.com/services/4580976" target="_blank" rel="noopener">AI記事リライト相談（ココナラ）</a>
+      </div>
+    </section>
+
+    <footer>
+      AI Lab 0024｜計算結果は目安です（消費税10%・各社標準料率で算出。振込手数料は別途）。
+    </footer>
+  </div>
+
+  <script>
+    let mode = 'forward';
+    const amountEl = document.getElementById('amount');
+    const hoursEl = document.getElementById('hours');
+    const platformEl = document.getElementById('platform');
+    const withholdingEl = document.getElementById('withholding');
+
+    function calcFee(platform, gross) {
+      if (platform === 'coconala') return Math.floor(gross * 0.22);
+      if (platform === 'lancers') return Math.floor(gross * 0.165);
+      // CrowdWorks tiered (incl. 10% tax on fee: 22% up to 100k, 11% 100k-200k, 5.5% over 200k)
+      let fee = 0;
+      if (gross <= 100000) fee = gross * 0.22;
+      else if (gross <= 200000) fee = 100000 * 0.22 + (gross - 100000) * 0.11;
+      else fee = 100000 * 0.22 + 100000 * 0.11 + (gross - 200000) * 0.055;
+      return Math.floor(fee);
+    }
+
+    function calcNet(platform, gross, useTax) {
+      const fee = calcFee(platform, gross);
+      const exTax = Math.floor(gross / 1.1);
+      const tax = useTax ? Math.floor(exTax * 0.1021) : 0;
+      const net = Math.max(0, gross - fee - tax);
+      return { gross, fee, tax, net };
+    }
+
+    function solveGrossForTargetNet(platform, targetNet, useTax) {
+      let lo = targetNet, hi = targetNet * 2 + 1000;
+      while (lo < hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (calcNet(platform, mid, useTax).net >= targetNet) hi = mid;
+        else lo = mid + 1;
+      }
+      return calcNet(platform, lo, useTax);
+    }
+
+    const yen = n => '¥' + Math.round(n).toLocaleString();
+
+    function render() {
+      const val = Math.max(0, Number(amountEl.value) || 0);
+      const hrs = Math.max(0.1, Number(hoursEl.value) || 1);
+      const useTax = withholdingEl.checked;
+      const pf = platformEl.value;
+
+      const list = [
+        { id: 'cw', name: 'クラウドワークス' },
+        { id: 'coconala', name: 'ココナラ' },
+        { id: 'lancers', name: 'ランサーズ' }
+      ];
+
+      const rows = list.map(p => {
+        const r = mode === 'forward' ? calcNet(p.id, val, useTax) : solveGrossForTargetNet(p.id, val, useTax);
+        return { ...p, ...r, hourly: r.net / hrs };
+      });
+
+      const cur = rows.find(r => r.id === pf) || rows[0];
+      if (mode === 'forward') {
+        document.getElementById('amountLabel').textContent = '契約金額（税込・円）';
+        document.getElementById('mainKpiLabel').textContent = '実際の手取り額';
+        document.getElementById('mainKpiVal').textContent = yen(cur.net);
+      } else {
+        document.getElementById('amountLabel').textContent = '欲しい目標手取り額（円）';
+        document.getElementById('mainKpiLabel').textContent = '必要な応募・契約額（税込）';
+        document.getElementById('mainKpiVal').textContent = yen(cur.gross);
+      }
+      document.getElementById('feeVal').textContent = yen(cur.fee);
+      document.getElementById('taxVal').textContent = yen(cur.tax);
+      document.getElementById('hourlyVal').textContent = yen(cur.hourly) + '/h';
+
+      document.getElementById('compareBody').innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td class="num">${yen(r.gross)}</td>
+          <td class="num">-${yen(r.fee)}</td>
+          <td class="num">-${yen(r.tax)}</td>
+          <td class="num" style="color:#047857;">${yen(r.net)}</td>
+          <td class="num">${yen(r.hourly)}/h</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('modeForward').addEventListener('click', () => {
+      mode = 'forward';
+      document.getElementById('modeForward').classList.add('active');
+      document.getElementById('modeReverse').classList.remove('active');
+      render();
+    });
+    document.getElementById('modeReverse').addEventListener('click', () => {
+      mode = 'reverse';
+      document.getElementById('modeReverse').classList.add('active');
+      document.getElementById('modeForward').classList.remove('active');
+      render();
+    });
+    [amountEl, hoursEl, platformEl, withholdingEl].forEach(el => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>
